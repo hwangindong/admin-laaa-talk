@@ -1,0 +1,1969 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>위더스 온라인 상담센터</title>
+
+<style>
+
+* {
+    box-sizing: border-box;
+}
+
+:root {
+    --primary: #234d78;
+    --primary-dark: #173653;
+    --background: #f1f5f9;
+    --border: #dce3eb;
+    --text: #243447;
+}
+
+body {
+    margin: 0;
+    font-family: "Malgun Gothic", Arial, sans-serif;
+    background: var(--background);
+    color: var(--text);
+}
+
+header {
+    background: var(--primary);
+    color: white;
+    text-align: center;
+    padding: 25px 15px;
+}
+
+header h1 {
+    font-size: 25px;
+    margin: 0 0 10px;
+}
+
+header p {
+    font-size: 14px;
+    margin: 0;
+    opacity: 0.9;
+}
+
+nav {
+    display: flex;
+    justify-content: center;
+    background: white;
+    border-bottom: 1px solid var(--border);
+    padding: 12px;
+    gap: 10px;
+    flex-wrap: wrap;
+}
+
+nav button {
+    width: auto;
+    background: white;
+    color: var(--primary);
+    border: 1px solid var(--border);
+    font-size: 14px;
+}
+
+nav button:hover {
+    background: #eaf1f8;
+}
+
+.container {
+    max-width: 900px;
+    margin: 25px auto;
+    padding: 0 15px;
+}
+
+.panel {
+    background: white;
+    border-radius: 14px;
+    padding: 25px;
+    box-shadow: 0 3px 15px rgba(0,0,0,0.06);
+}
+
+h2 {
+    font-size: 23px;
+    margin-top: 0;
+    padding-bottom: 15px;
+    border-bottom: 1px solid var(--border);
+}
+
+h3 {
+    margin-top: 0;
+}
+
+label {
+    display: block;
+    font-weight: bold;
+    font-size: 14px;
+    margin-top: 15px;
+    margin-bottom: 8px;
+}
+
+input, textarea, select {
+    width: 100%;
+    padding: 13px;
+    border: 1px solid #ccd5df;
+    border-radius: 8px;
+    font-family: inherit;
+    font-size: 15px;
+    background: white;
+}
+
+input:focus, textarea:focus {
+    outline: 2px solid #8eb5d9;
+    outline-offset: 1px;
+}
+
+textarea {
+    resize: vertical;
+    min-height: 120px;
+}
+
+button {
+    border: none;
+    border-radius: 8px;
+    background: var(--primary);
+    color: white;
+    padding: 12px 17px;
+    font-family: inherit;
+    font-size: 15px;
+    cursor: pointer;
+}
+
+button:hover {
+    filter: brightness(0.93);
+}
+
+button:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+.full-button {
+    width: 100%;
+    margin-top: 20px;
+}
+
+.secondary {
+    background: #64748b;
+}
+
+.danger {
+    background: #b91c1c;
+}
+
+.success {
+    background: #15803d;
+}
+
+.hidden {
+    display: none !important;
+}
+
+.notice {
+    background: #eef5fc;
+    border: 1px solid #c6d9ee;
+    padding: 15px;
+    border-radius: 8px;
+    margin-bottom: 20px;
+    line-height: 1.7;
+    font-size: 14px;
+}
+
+.warning {
+    background: #fff8df;
+    border: 1px solid #e9d59c;
+    color: #795b10;
+    padding: 12px;
+    border-radius: 8px;
+    font-size: 13px;
+    line-height: 1.6;
+    margin-bottom: 20px;
+}
+
+.error {
+    color: #b91c1c;
+    font-size: 14px;
+}
+
+.credential-box {
+    background: #f1f5f9;
+    border: 1px solid var(--border);
+    padding: 20px;
+    border-radius: 10px;
+    line-height: 2;
+    overflow-wrap: anywhere;
+    margin-bottom: 15px;
+}
+
+.dashboard {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 12px;
+    margin-bottom: 22px;
+}
+
+.stat-card {
+    border: 1px solid var(--border);
+    background: #f8fafc;
+    border-radius: 10px;
+    text-align: center;
+    padding: 18px 8px;
+}
+
+.stat-card span {
+    display: block;
+    font-size: 13px;
+    color: #64748b;
+}
+
+.stat-card strong {
+    display: block;
+    font-size: 30px;
+    color: var(--primary);
+    margin-top: 8px;
+}
+
+.room-item {
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 15px;
+    margin-top: 12px;
+    cursor: pointer;
+}
+
+.room-item:hover {
+    background: #f5f8fc;
+}
+
+.room-title {
+    font-size: 17px;
+    font-weight: bold;
+    margin-bottom: 8px;
+    overflow-wrap: anywhere;
+}
+
+.room-info {
+    font-size: 13px;
+    color: #64748b;
+    line-height: 1.8;
+}
+
+.status {
+    display: inline-block;
+    border-radius: 20px;
+    padding: 5px 10px;
+    font-size: 12px;
+    font-weight: bold;
+}
+
+.status-open {
+    background: #e6f4ea;
+    color: #166534;
+}
+
+.status-closed {
+    background: #e5e7eb;
+    color: #475569;
+}
+
+.chat-header {
+    border-bottom: 1px solid var(--border);
+    margin-bottom: 15px;
+    padding-bottom: 15px;
+}
+
+.chat-header p {
+    font-size: 14px;
+    color: #64748b;
+}
+
+.chat-box {
+    height: 420px;
+    overflow-y: auto;
+    background: #e8eff6;
+    border-radius: 12px;
+    padding: 16px;
+}
+
+.message-row {
+    display: flex;
+    margin: 15px 0;
+    align-items: flex-end;
+}
+
+.message-row.mine {
+    justify-content: flex-end;
+}
+
+.message-row.other {
+    justify-content: flex-start;
+}
+
+.message-group {
+    max-width: 82%;
+    min-width: 0;
+}
+
+.message-name {
+    font-size: 12px;
+    color: #526477;
+    margin-bottom: 5px;
+}
+
+.message-row.mine .message-name {
+    text-align: right;
+}
+
+.message-content {
+    background: white;
+    border-radius: 12px;
+    padding: 12px 15px;
+    line-height: 1.7;
+    font-size: 15px;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+}
+
+.message-row.mine .message-content {
+    background: #ffe58a;
+}
+
+.message-time {
+    color: #64748b;
+    font-size: 11px;
+    margin-top: 5px;
+}
+
+.message-row.mine .message-time {
+    text-align: right;
+}
+
+.message-form {
+    display: flex;
+    gap: 10px;
+    align-items: stretch;
+    margin-top: 15px;
+}
+
+.message-form textarea {
+    min-height: 65px;
+    max-height: 180px;
+    resize: vertical;
+    margin: 0;
+}
+
+.message-form button {
+    width: 80px;
+    flex-shrink: 0;
+}
+
+.action-buttons {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+    margin-top: 20px;
+}
+
+.empty {
+    text-align: center;
+    padding: 30px 10px;
+    color: #64748b;
+}
+
+footer {
+    text-align: center;
+    font-size: 12px;
+    color: #64748b;
+    padding: 25px 10px;
+    line-height: 1.8;
+}
+
+@media(max-width: 600px) {
+
+    header h1 {
+        font-size: 21px;
+    }
+
+    .container {
+        margin-top: 12px;
+        padding: 0 10px;
+    }
+
+    .panel {
+        padding: 16px;
+    }
+
+    .chat-box {
+        height: 48vh;
+        padding: 10px;
+    }
+
+    .dashboard {
+        gap: 6px;
+    }
+
+    .stat-card {
+        padding: 12px 5px;
+    }
+
+    .stat-card strong {
+        font-size: 24px;
+    }
+
+    nav {
+        gap: 6px;
+    }
+
+    nav button {
+        font-size: 12px;
+        padding: 10px;
+    }
+
+}
+
+</style>
+</head>
+
+<body>
+
+<header>
+    <h1>행정사합동사무소 위더스</h1>
+    <p>온라인 고객 상담센터</p>
+</header>
+
+<nav>
+    <button onclick="showPage('applyPage')">
+        상담 신청
+    </button>
+
+    <button onclick="showPage('accessPage')">
+        상담방 접속
+    </button>
+
+    <button onclick="openAdmin()">
+        행정사 관리자
+    </button>
+</nav>
+
+<div class="container">
+
+<!-- =====================================
+     고객 상담 신청 화면
+====================================== -->
+
+<section id="applyPage" class="panel">
+
+    <h2>온라인 상담 신청</h2>
+
+    <div class="warning">
+        현재 화면은 기능 검증용 시제품입니다.
+        실제 개인정보나 민감정보를 입력하지 마세요.
+    </div>
+
+    <div class="notice">
+        상담 신청서를 작성하시면 고객 전용 상담방이 생성됩니다.
+        행정사와 채팅 방식으로 질의·답변을 주고받을 수 있습니다.
+    </div>
+
+    <form id="applyForm">
+
+        <label for="customerName">고객명</label>
+
+        <input
+            type="text"
+            id="customerName"
+            maxlength="80"
+            placeholder="고객명을 입력하세요"
+            required
+        >
+
+        <label for="customerPhone">
+            연락처 (선택)
+        </label>
+
+        <input
+            type="tel"
+            id="customerPhone"
+            maxlength="30"
+            placeholder="테스트용 연락처"
+        >
+
+        <label for="consultCategory">
+            상담 분야
+        </label>
+
+        <select id="consultCategory" required>
+            <option value="">상담 분야 선택</option>
+            <option>각종 인허가</option>
+            <option>법인 및 단체 설립</option>
+            <option>협동조합 설립</option>
+            <option>민간자격증 등록</option>
+            <option>화물자동차 운송사업</option>
+            <option>출입국 및 외국인 업무</option>
+            <option>행정심판 관련 업무</option>
+            <option>행정기관 제출서류</option>
+            <option>기타 행정업무</option>
+        </select>
+
+        <label for="consultTitle">
+            상담 제목
+        </label>
+
+        <input
+            type="text"
+            id="consultTitle"
+            maxlength="150"
+            placeholder="상담 제목을 입력하세요"
+            required
+        >
+
+        <label for="consultContent">
+            상담 내용
+        </label>
+
+        <textarea
+            id="consultContent"
+            maxlength="3000"
+            placeholder="상담하고 싶은 내용을 입력하세요."
+            required
+        ></textarea>
+
+        <button type="submit" class="full-button">
+            상담 신청하기
+        </button>
+
+    </form>
+
+    <p id="applyError" class="error"></p>
+
+</section>
+
+
+<!-- =====================================
+     상담 신청 완료 화면
+====================================== -->
+
+<section id="completePage" class="panel hidden">
+
+    <h2>상담 신청 완료</h2>
+
+    <div class="notice">
+        고객 전용 상담방이 생성되었습니다.
+        다시 접속할 때 필요한 상담번호와 비밀번호를
+        안전하게 보관해 주세요.
+    </div>
+
+    <div class="credential-box">
+
+        상담번호 :
+        <strong id="issuedRoomId"></strong>
+
+        <br>
+
+        접속 비밀번호 :
+        <strong id="issuedPassword"></strong>
+
+    </div>
+
+    <button
+        class="full-button"
+        onclick="enterCreatedRoom()"
+    >
+        상담방 입장하기
+    </button>
+
+</section>
+
+
+<!-- =====================================
+     고객 상담방 접속 화면
+====================================== -->
+
+<section id="accessPage" class="panel hidden">
+
+    <h2>고객 상담방 접속</h2>
+
+    <div class="notice">
+        상담 신청 시 발급받은 상담번호와 비밀번호를
+        입력해 주세요.
+    </div>
+
+    <form id="accessForm">
+
+        <label for="accessRoomId">
+            상담번호
+        </label>
+
+        <input
+            type="text"
+            id="accessRoomId"
+            placeholder="상담번호 입력"
+            autocomplete="off"
+            required
+        >
+
+        <label for="accessPassword">
+            접속 비밀번호
+        </label>
+
+        <input
+            type="password"
+            id="accessPassword"
+            placeholder="비밀번호 입력"
+            required
+        >
+
+        <button type="submit" class="full-button">
+            상담방 접속
+        </button>
+
+    </form>
+
+    <p id="accessError" class="error"></p>
+
+</section>
+
+
+<!-- =====================================
+     행정사 관리자 로그인
+====================================== -->
+
+<section id="loginPage" class="panel hidden">
+
+    <h2>행정사 관리자 로그인</h2>
+
+    <div class="warning">
+        테스트용 관리자 아이디 : admin<br>
+        테스트용 비밀번호 : 123456<br>
+        실제 운영용 인증 기능은 아닙니다.
+    </div>
+
+    <form id="adminLoginForm">
+
+        <label for="adminId">
+            관리자 아이디
+        </label>
+
+        <input
+            type="text"
+            id="adminId"
+            autocomplete="username"
+            required
+        >
+
+        <label for="adminPassword">
+            관리자 비밀번호
+        </label>
+
+        <input
+            type="password"
+            id="adminPassword"
+            autocomplete="current-password"
+            required
+        >
+
+        <button type="submit" class="full-button">
+            관리자 로그인
+        </button>
+
+    </form>
+
+    <p id="loginError" class="error"></p>
+
+</section>
+
+
+<!-- =====================================
+     행정사 관리자 상담 목록
+====================================== -->
+
+<section id="adminPage" class="panel hidden">
+
+    <h2>고객 상담 관리</h2>
+
+    <div class="dashboard">
+
+        <div class="stat-card">
+            <span>전체 상담</span>
+            <strong id="totalCount">0</strong>
+        </div>
+
+        <div class="stat-card">
+            <span>상담 중</span>
+            <strong id="openCount">0</strong>
+        </div>
+
+        <div class="stat-card">
+            <span>상담 완료</span>
+            <strong id="closedCount">0</strong>
+        </div>
+
+    </div>
+
+    <label for="searchInput">
+        상담 검색
+    </label>
+
+    <input
+        type="search"
+        id="searchInput"
+        placeholder="고객명, 상담 제목, 상담번호 검색"
+        oninput="renderAdmin()"
+    >
+
+    <label for="statusFilter">
+        상담 상태
+    </label>
+
+    <select
+        id="statusFilter"
+        onchange="renderAdmin()"
+    >
+        <option value="all">전체 상담</option>
+        <option value="open">상담 중</option>
+        <option value="closed">상담 완료</option>
+    </select>
+
+    <div id="roomList"></div>
+
+    <div class="action-buttons">
+
+        <button onclick="renderAdmin()">
+            새로고침
+        </button>
+
+        <button
+            class="secondary"
+            onclick="logout()"
+        >
+            로그아웃
+        </button>
+
+    </div>
+
+</section>
+
+
+<!-- =====================================
+     고객과 행정사의 채팅방
+====================================== -->
+
+<section id="chatPage" class="panel hidden">
+
+    <div class="chat-header">
+
+        <h3 id="chatTitle">
+            고객 상담방
+        </h3>
+
+        <p id="chatCustomer"></p>
+
+        <span id="chatStatus" class="status"></span>
+
+    </div>
+
+    <div
+        class="chat-box"
+        id="chatMessages"
+        aria-live="polite"
+    ></div>
+
+    <form id="messageForm" class="message-form">
+
+        <textarea
+            id="messageInput"
+            maxlength="3000"
+            placeholder="메시지를 입력하세요."
+            required
+        ></textarea>
+
+        <button type="submit">
+            전송
+        </button>
+
+    </form>
+
+    <p id="chatNotice" class="notice hidden">
+        종료된 상담입니다.
+        기존 상담내용만 확인할 수 있습니다.
+    </p>
+
+    <p id="chatError" class="error"></p>
+
+    <div class="action-buttons">
+
+        <button
+            id="backAdminButton"
+            class="secondary hidden"
+            onclick="openAdmin()"
+        >
+            상담 목록
+        </button>
+
+        <button
+            id="closeRoomButton"
+            class="danger hidden"
+            onclick="closeConsultation()"
+        >
+            상담 완료
+        </button>
+
+        <button
+            id="reopenRoomButton"
+            class="success hidden"
+            onclick="reopenConsultation()"
+        >
+            상담 재개
+        </button>
+
+        <button
+            class="secondary"
+            onclick="logout()"
+        >
+            접속 종료
+        </button>
+
+    </div>
+
+</section>
+
+</div>
+
+<footer>
+    행정사합동사무소 위더스<br>
+    온라인 고객 상담센터 V1.0<br>
+    HTML 기능 검증용 시제품
+</footer>
+
+
+<script>
+
+// ========================================
+// 기본 설정
+// ========================================
+
+const STORAGE_KEY = "withus_consultations_v1";
+
+const ADMIN_ID = "admin";
+
+const ADMIN_PASSWORD = "123456";
+
+let currentRoomId = null;
+
+let createdRoomId = null;
+
+let currentRole = null;
+
+let adminLoggedIn = false;
+
+let lastChatSignature = "";
+
+
+// ========================================
+// 화면 전환
+// ========================================
+
+function showPage(pageId) {
+
+    if (pageId === "adminPage" && !adminLoggedIn) {
+        pageId = "loginPage";
+    }
+
+    if (pageId === "chatPage" && !currentRoomId) {
+        pageId = "accessPage";
+    }
+
+    document.querySelectorAll(".panel")
+        .forEach(function(page) {
+
+            page.classList.add("hidden");
+
+        });
+
+    document.getElementById(pageId)
+        .classList.remove("hidden");
+
+    if (pageId === "adminPage") {
+
+        renderAdmin();
+
+    }
+
+}
+
+
+// ========================================
+// 데이터 저장 및 불러오기
+// ========================================
+
+function loadRooms() {
+
+    const raw = localStorage.getItem(STORAGE_KEY);
+
+    if (!raw) {
+        return [];
+    }
+
+    const rooms = JSON.parse(raw);
+
+    if (!Array.isArray(rooms)) {
+        throw new Error("저장자료 형식 오류");
+    }
+
+    return rooms;
+
+}
+
+
+function saveRooms(rooms) {
+
+    localStorage.setItem(
+        STORAGE_KEY,
+        JSON.stringify(rooms)
+    );
+
+}
+
+
+function findRoom(roomId) {
+
+    return loadRooms().find(function(room) {
+
+        return room.id === roomId;
+
+    });
+
+}
+
+
+// ========================================
+// 난수 생성
+// ========================================
+
+function randomHex(length) {
+
+    const bytes = new Uint8Array(length);
+
+    crypto.getRandomValues(bytes);
+
+    return Array.from(bytes)
+        .map(function(byte) {
+
+            return byte.toString(16)
+                .padStart(2, "0");
+
+        })
+        .join("")
+        .toUpperCase();
+
+}
+
+
+// ========================================
+// 상담번호 및 비밀번호 생성
+// ========================================
+
+function generateRoomId() {
+
+    return "W-" + randomHex(6);
+
+}
+
+
+function generatePassword() {
+
+    return randomHex(8);
+
+}
+
+
+// ========================================
+// 날짜 및 시간 표시
+// ========================================
+
+function formatDate(date) {
+
+    return new Date(date).toLocaleString(
+        "ko-KR",
+        {
+            timeZone: "Asia/Seoul",
+            year: "numeric",
+            month: "2-digit",
+            day: "2-digit",
+            hour: "2-digit",
+            minute: "2-digit"
+        }
+    );
+
+}
+
+
+// ========================================
+// 고객 상담 신청
+// ========================================
+
+document.getElementById("applyForm")
+.addEventListener("submit", function(event) {
+
+    event.preventDefault();
+
+    const errorBox =
+        document.getElementById("applyError");
+
+    errorBox.textContent = "";
+
+    const name =
+        document.getElementById("customerName")
+        .value.trim();
+
+    const phone =
+        document.getElementById("customerPhone")
+        .value.trim();
+
+    const category =
+        document.getElementById("consultCategory")
+        .value;
+
+    const title =
+        document.getElementById("consultTitle")
+        .value.trim();
+
+    const content =
+        document.getElementById("consultContent")
+        .value.trim();
+
+    if (!name || !category || !title || !content) {
+
+        errorBox.textContent =
+            "필수 항목을 모두 입력해 주세요.";
+
+        return;
+
+    }
+
+    try {
+
+        const rooms = loadRooms();
+
+        const roomId = generateRoomId();
+
+        const password = generatePassword();
+
+        const now = new Date().toISOString();
+
+        const newRoom = {
+
+            id: roomId,
+
+            password: password,
+
+            name: name,
+
+            phone: phone,
+
+            category: category,
+
+            title: title,
+
+            status: "open",
+
+            createdAt: now,
+
+            updatedAt: now,
+
+            messages: [
+
+                {
+                    id: randomHex(8),
+                    role: "customer",
+                    content: content,
+                    createdAt: now
+                }
+
+            ]
+
+        };
+
+        rooms.push(newRoom);
+
+        saveRooms(rooms);
+
+        createdRoomId = roomId;
+
+        document.getElementById("issuedRoomId")
+            .textContent = roomId;
+
+        document.getElementById("issuedPassword")
+            .textContent = password;
+
+        document.getElementById("applyForm").reset();
+
+        showPage("completePage");
+
+    } catch (error) {
+
+        errorBox.textContent =
+            "저장하지 못했습니다. 브라우저 저장 설정을 확인해 주세요.";
+
+    }
+
+});
+
+
+// ========================================
+// 신규 상담방 입장
+// ========================================
+
+function enterCreatedRoom() {
+
+    if (!createdRoomId) {
+        return;
+    }
+
+    currentRole = "customer";
+
+    currentRoomId = createdRoomId;
+
+    createdRoomId = null;
+
+    openChat();
+
+}
+
+
+// ========================================
+// 기존 고객 상담방 접속
+// ========================================
+
+document.getElementById("accessForm")
+.addEventListener("submit", function(event) {
+
+    event.preventDefault();
+
+    const roomId =
+        document.getElementById("accessRoomId")
+        .value.trim().toUpperCase();
+
+    const password =
+        document.getElementById("accessPassword")
+        .value.trim();
+
+    const errorBox =
+        document.getElementById("accessError");
+
+    errorBox.textContent = "";
+
+    try {
+
+        const room = findRoom(roomId);
+
+        if (!room || room.password !== password) {
+
+            errorBox.textContent =
+                "상담번호 또는 비밀번호가 올바르지 않습니다.";
+
+            return;
+
+        }
+
+        currentRoomId = roomId;
+
+        currentRole = "customer";
+
+        document.getElementById("accessForm").reset();
+
+        openChat();
+
+    } catch (error) {
+
+        errorBox.textContent =
+            "상담자료를 불러올 수 없습니다.";
+
+    }
+
+});
+
+
+// ========================================
+// 관리자 화면 열기
+// ========================================
+
+function openAdmin() {
+
+    if (adminLoggedIn) {
+
+        showPage("adminPage");
+
+    } else {
+
+        showPage("loginPage");
+
+    }
+
+}
+
+
+// ========================================
+// 관리자 로그인
+// ========================================
+
+document.getElementById("adminLoginForm")
+.addEventListener("submit", function(event) {
+
+    event.preventDefault();
+
+    const id =
+        document.getElementById("adminId")
+        .value.trim();
+
+    const password =
+        document.getElementById("adminPassword")
+        .value;
+
+    if (id === ADMIN_ID &&
+        password === ADMIN_PASSWORD) {
+
+        adminLoggedIn = true;
+
+        currentRole = "admin";
+
+        document.getElementById("loginError")
+            .textContent = "";
+
+        document.getElementById("adminLoginForm")
+            .reset();
+
+        showPage("adminPage");
+
+    } else {
+
+        document.getElementById("loginError")
+            .textContent =
+            "관리자 아이디 또는 비밀번호가 틀렸습니다.";
+
+    }
+
+});
+
+
+// ========================================
+// 관리자 상담 목록 출력
+// ========================================
+
+function renderAdmin() {
+
+    if (!adminLoggedIn) {
+
+        showPage("loginPage");
+
+        return;
+
+    }
+
+    const rooms = loadRooms();
+
+    const openRooms = rooms.filter(function(room) {
+
+        return room.status === "open";
+
+    });
+
+    const closedRooms = rooms.filter(function(room) {
+
+        return room.status === "closed";
+
+    });
+
+    document.getElementById("totalCount")
+        .textContent = rooms.length;
+
+    document.getElementById("openCount")
+        .textContent = openRooms.length;
+
+    document.getElementById("closedCount")
+        .textContent = closedRooms.length;
+
+    const keyword =
+        document.getElementById("searchInput")
+        .value.trim().toLowerCase();
+
+    const status =
+        document.getElementById("statusFilter")
+        .value;
+
+    const filteredRooms = rooms.filter(function(room) {
+
+        const searchText = [
+
+            room.name,
+            room.title,
+            room.id,
+            room.category
+
+        ].join(" ").toLowerCase();
+
+        const matchKeyword =
+            searchText.includes(keyword);
+
+        const matchStatus =
+            status === "all" ||
+            room.status === status;
+
+        return matchKeyword && matchStatus;
+
+    });
+
+    filteredRooms.sort(function(a, b) {
+
+        return new Date(b.updatedAt) -
+               new Date(a.updatedAt);
+
+    });
+
+    const list =
+        document.getElementById("roomList");
+
+    list.replaceChildren();
+
+    if (filteredRooms.length === 0) {
+
+        const empty =
+            document.createElement("p");
+
+        empty.className = "empty";
+
+        empty.textContent =
+            "등록된 상담이 없습니다.";
+
+        list.appendChild(empty);
+
+        return;
+
+    }
+
+    filteredRooms.forEach(function(room) {
+
+        const item =
+            document.createElement("div");
+
+        item.className = "room-item";
+
+        item.tabIndex = 0;
+
+        item.setAttribute("role", "button");
+
+        const open = function() {
+
+            openAdminChat(room.id);
+
+        };
+
+        item.addEventListener("click", open);
+
+        item.addEventListener(
+            "keydown",
+            function(event) {
+
+                if (event.key === "Enter" ||
+                    event.key === " ") {
+
+                    event.preventDefault();
+
+                    open();
+
+                }
+
+            }
+        );
+
+        const title =
+            document.createElement("div");
+
+        title.className = "room-title";
+
+        title.textContent = room.title;
+
+        const badge =
+            document.createElement("span");
+
+        badge.className =
+            "status " +
+            (
+                room.status === "open"
+                ? "status-open"
+                : "status-closed"
+            );
+
+        badge.textContent =
+            room.status === "open"
+            ? "상담 중"
+            : "상담 완료";
+
+        const info =
+            document.createElement("div");
+
+        info.className = "room-info";
+
+        const lines = [
+
+            "고객명 : " + room.name,
+
+            "상담번호 : " + room.id,
+
+            "상담 분야 : " + room.category,
+
+            "등록일 : " +
+                formatDate(room.createdAt),
+
+            "최근 상담 : " +
+                formatDate(room.updatedAt),
+
+            "메시지 : " +
+                room.messages.length + "건"
+
+        ];
+
+        lines.forEach(function(line) {
+
+            const element =
+                document.createElement("div");
+
+            element.textContent = line;
+
+            info.appendChild(element);
+
+        });
+
+        item.appendChild(title);
+
+        item.appendChild(badge);
+
+        item.appendChild(info);
+
+        list.appendChild(item);
+
+    });
+
+}
+
+
+// ========================================
+// 관리자 상담방 입장
+// ========================================
+
+function openAdminChat(roomId) {
+
+    if (!adminLoggedIn) {
+
+        showPage("loginPage");
+
+        return;
+
+    }
+
+    currentRole = "admin";
+
+    currentRoomId = roomId;
+
+    openChat();
+
+}
+
+
+// ========================================
+// 채팅방 화면 열기
+// ========================================
+
+function openChat() {
+
+    const room = findRoom(currentRoomId);
+
+    if (!room) {
+
+        alert("상담방을 찾을 수 없습니다.");
+
+        return;
+
+    }
+
+    if (currentRole === "admin" &&
+        !adminLoggedIn) {
+
+        showPage("loginPage");
+
+        return;
+
+    }
+
+    lastChatSignature = "";
+
+    document.getElementById("messageInput")
+        .value = "";
+
+    document.getElementById("chatError")
+        .textContent = "";
+
+    showPage("chatPage");
+
+    renderChat(true);
+
+}
+
+
+// ========================================
+// 상담방 메시지 출력
+// ========================================
+
+function renderChat(force = false) {
+
+    if (!currentRoomId) {
+        return;
+    }
+
+    const room = findRoom(currentRoomId);
+
+    if (!room) {
+        return;
+    }
+
+    const signature = JSON.stringify({
+
+        role: currentRole,
+
+        status: room.status,
+
+        messages: room.messages
+
+    });
+
+    if (!force &&
+        signature === lastChatSignature) {
+
+        return;
+
+    }
+
+    lastChatSignature = signature;
+
+    document.getElementById("chatTitle")
+        .textContent = room.title;
+
+    document.getElementById("chatCustomer")
+        .textContent =
+
+        "고객명 : " + room.name +
+
+        " | 상담번호 : " + room.id +
+
+        " | 분야 : " + room.category;
+
+    const statusElement =
+        document.getElementById("chatStatus");
+
+    statusElement.textContent =
+        room.status === "open"
+        ? "상담 중"
+        : "상담 완료";
+
+    statusElement.className =
+        "status " +
+        (
+            room.status === "open"
+            ? "status-open"
+            : "status-closed"
+        );
+
+    const chatBox =
+        document.getElementById("chatMessages");
+
+    chatBox.replaceChildren();
+
+    room.messages.forEach(function(message) {
+
+        const row =
+            document.createElement("div");
+
+        row.className =
+            "message-row " +
+            (
+                message.role === currentRole
+                ? "mine"
+                : "other"
+            );
+
+        const group =
+            document.createElement("div");
+
+        group.className = "message-group";
+
+        const name =
+            document.createElement("div");
+
+        name.className = "message-name";
+
+        name.textContent =
+            message.role === "admin"
+            ? "담당 행정사"
+            : room.name;
+
+        const content =
+            document.createElement("div");
+
+        content.className = "message-content";
+
+        content.textContent = message.content;
+
+        const time =
+            document.createElement("div");
+
+        time.className = "message-time";
+
+        time.textContent =
+            formatDate(message.createdAt);
+
+        group.appendChild(name);
+
+        group.appendChild(content);
+
+        group.appendChild(time);
+
+        row.appendChild(group);
+
+        chatBox.appendChild(row);
+
+    });
+
+    chatBox.scrollTop = chatBox.scrollHeight;
+
+    const isClosed = room.status === "closed";
+
+    const isAdmin =
+        currentRole === "admin" &&
+        adminLoggedIn;
+
+    document.getElementById("messageForm")
+        .classList.toggle("hidden", isClosed);
+
+    document.getElementById("chatNotice")
+        .classList.toggle("hidden", !isClosed);
+
+    document.getElementById("backAdminButton")
+        .classList.toggle("hidden", !isAdmin);
+
+    document.getElementById("closeRoomButton")
+        .classList.toggle(
+            "hidden",
+            !isAdmin || isClosed
+        );
+
+    document.getElementById("reopenRoomButton")
+        .classList.toggle(
+            "hidden",
+            !isAdmin || !isClosed
+        );
+
+}
+
+
+// ========================================
+// 채팅 메시지 전송
+// ========================================
+
+document.getElementById("messageForm")
+.addEventListener("submit", function(event) {
+
+    event.preventDefault();
+
+    sendMessage();
+
+});
+
+
+function sendMessage() {
+
+    if (!currentRoomId || !currentRole) {
+        return;
+    }
+
+    if (currentRole === "admin" &&
+        !adminLoggedIn) {
+        return;
+    }
+
+    const input =
+        document.getElementById("messageInput");
+
+    const content = input.value.trim();
+
+    if (!content || content.length > 3000) {
+        return;
+    }
+
+    try {
+
+        const rooms = loadRooms();
+
+        const room = rooms.find(function(item) {
+
+            return item.id === currentRoomId;
+
+        });
+
+        if (!room || room.status === "closed") {
+
+            renderChat(true);
+
+            return;
+
+        }
+
+        const now = new Date().toISOString();
+
+        room.messages.push({
+
+            id: randomHex(8),
+
+            role: currentRole,
+
+            content: content,
+
+            createdAt: now
+
+        });
+
+        room.updatedAt = now;
+
+        saveRooms(rooms);
+
+        input.value = "";
+
+        document.getElementById("chatError")
+            .textContent = "";
+
+        renderChat(true);
+
+        input.focus();
+
+    } catch (error) {
+
+        document.getElementById("chatError")
+            .textContent =
+            "메시지를 저장하지 못했습니다.";
+
+    }
+
+}
+
+
+// ========================================
+// 엔터키로 메시지 전송
+// Shift + Enter는 줄바꿈
+// ========================================
+
+document.getElementById("messageInput")
+.addEventListener("keydown", function(event) {
+
+    if (event.key === "Enter" &&
+        !event.shiftKey &&
+        !event.isComposing) {
+
+        event.preventDefault();
+
+        sendMessage();
+
+    }
+
+});
+
+
+// ========================================
+// 상담 완료 처리
+// ========================================
+
+function closeConsultation() {
+
+    if (!adminLoggedIn ||
+        currentRole !== "admin") {
+        return;
+    }
+
+    const result = confirm(
+
+        "현재 상담을 완료 처리하시겠습니까?"
+
+    );
+
+    if (!result) {
+        return;
+    }
+
+    changeRoomStatus("closed");
+
+}
+
+
+// ========================================
+// 상담 재개 처리
+// ========================================
+
+function reopenConsultation() {
+
+    if (!adminLoggedIn ||
+        currentRole !== "admin") {
+        return;
+    }
+
+    const result = confirm(
+
+        "현재 상담을 다시 시작하시겠습니까?"
+
+    );
+
+    if (!result) {
+        return;
+    }
+
+    changeRoomStatus("open");
+
+}
+
+
+function changeRoomStatus(status) {
+
+    if (!adminLoggedIn ||
+        currentRole !== "admin") {
+        return;
+    }
+
+    const rooms = loadRooms();
+
+    const room = rooms.find(function(item) {
+
+        return item.id === currentRoomId;
+
+    });
+
+    if (!room) {
+        return;
+    }
+
+    room.status = status;
+
+    room.updatedAt = new Date().toISOString();
+
+    saveRooms(rooms);
+
+    renderChat(true);
+
+}
+
+
+// ========================================
+// 상담내용 자동 갱신
+// ========================================
+
+function refreshVisiblePage() {
+
+    const chatVisible =
+        !document.getElementById("chatPage")
+        .classList.contains("hidden");
+
+    const adminVisible =
+        !document.getElementById("adminPage")
+        .classList.contains("hidden");
+
+    if (chatVisible && currentRoomId) {
+
+        renderChat();
+
+    }
+
+    if (adminVisible && adminLoggedIn) {
+
+        renderAdmin();
+
+    }
+
+}
+
+
+window.addEventListener("storage", function(event) {
+
+    if (event.key === STORAGE_KEY ||
+        event.key === null) {
+
+        refreshVisiblePage();
+
+    }
+
+});
+
+
+setInterval(function() {
+
+    try {
+
+        refreshVisiblePage();
+
+    } catch (error) {
+
+        console.error("상담자료 갱신 오류", error);
+
+    }
+
+}, 2000);
+
+
+// ========================================
+// 로그아웃
+// ========================================
+
+function logout() {
+
+    adminLoggedIn = false;
+
+    currentRoomId = null;
+
+    currentRole = null;
+
+    createdRoomId = null;
+
+    lastChatSignature = "";
+
+    document.getElementById("chatMessages")
+        .replaceChildren();
+
+    document.getElementById("roomList")
+        .replaceChildren();
+
+    document.getElementById("messageInput")
+        .value = "";
+
+    document.getElementById("issuedRoomId")
+        .textContent = "";
+
+    document.getElementById("issuedPassword")
+        .textContent = "";
+
+    document.getElementById("accessForm")
+        .reset();
+
+    document.getElementById("adminLoginForm")
+        .reset();
+
+    showPage("applyPage");
+
+}
+
+
+// ========================================
+// 최초 실행
+// ========================================
+
+showPage("applyPage");
+
+</script>
+
+</body>
+</html>
